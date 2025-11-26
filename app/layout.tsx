@@ -9,20 +9,64 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  title: "Dra. Fernanda Gemima | Advocacia e Consultoria Jurídica",
+  metadataBase: new URL("https://adv-fernanda-gemima.onrender.com"),
+  title: {
+    default:
+      "Advogada Fernanda Gemima | Direito Empresarial, Eleitoral e Trabalhista em Cabreúva",
+    template: "%s | Fernanda Gemima",
+  },
   description:
-    "Atuação jurídica nas áreas Empresarial, Eleitoral e Trabalhista. Estratégia e prevenção no mundo jurídico online e presencial.",
+    "Advogada em Cabreúva (SP) especializada em Direito Empresarial, Eleitoral e Trabalhista. Atendimento presencial e online com foco em consultoria e prevenção.",
   keywords: [
-    "Advocacia",
-    "Consultoria Jurídica",
+    "Fernanda",
+    "Gemima",
+    "Fernanda Gemima",
+    "Dra. Fernanda",
+    "Advogada",
     "Direito Empresarial",
     "Direito Eleitoral",
     "Direito Trabalhista",
     "Cabreúva",
-    "Advogada",
+    "Cabreuva",
+    "Advocacia Cabreúva",
+    "Consultoria Jurídica",
   ],
   alternates: { canonical: "/" },
-  // Removido: viewport (já exportado acima)
+  openGraph: {
+    type: "website",
+    title: "Advogada Fernanda Gemima",
+    description:
+      "Direito Empresarial, Eleitoral e Trabalhista em Cabreúva. Atendimento presencial e online.",
+    url: "/",
+    siteName: "Fernanda Gemima",
+    locale: "pt_BR",
+    images: [
+      {
+        url: "/banner-fernanda.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Fernanda Gemima - Advocacia e Consultoria Jurídica",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Advogada Fernanda Gemima",
+    description:
+      "Direito Empresarial, Eleitoral e Trabalhista em Cabreúva.",
+    images: ["/banner-fernanda.jpg"],
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
 };
 
 export default function RootLayout({
@@ -32,6 +76,30 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="pt-BR">
+      <head>
+        <Script
+          id="schema-legal-service"
+          type="application/ld+json"
+          strategy="beforeInteractive"
+        >
+          {JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "LegalService",
+            name: "Dra. Fernanda Gemima",
+            url: "/",
+            image: "/logo-fernanda.jpg",
+            telephone: "+55 11 99507-6511",
+            areaServed: "Cabreúva/SP e Online",
+            address: {
+              "@type": "PostalAddress",
+              addressLocality: "Cabreúva",
+              addressRegion: "SP",
+              addressCountry: "BR",
+            },
+            sameAs: ["https://instagram.com/fernandagemima.adv"],
+          })}
+        </Script>
+      </head>
       <body>{children}</body>
     </html>
   );
